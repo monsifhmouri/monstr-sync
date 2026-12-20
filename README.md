@@ -1,50 +1,45 @@
+<div align="center">
+
 # MONSTR SYNC
 
-Convert an image into a WAV file and recover the exact original from that file. Runs entirely in the browser; nothing is uploaded.
+Convert any image into a WAV file, and recover the exact original from that audio.<br>
+Runs entirely in your browser. Nothing is uploaded.
 
-## Modes
+<br>
 
-- **Image to audio** – wraps the image bytes in a checksummed container and writes them as 16-bit PCM samples.
-- **Audio to image** – reads the samples back, verifies the checksum and renders the image.
+<a href="https://monsifhmouri.github.io/monstr-sync/">
+  <img src="https://img.shields.io/badge/OPEN%20MONSTR%20SYNC-000000?style=for-the-badge&logo=googlechrome&logoColor=white" height="70" alt="Open MONSTR SYNC">
+</a>
 
-## Container layout
+<br><br>
 
-| Offset | Size | Field |
-|---|---|---|
-| 0 | 4 | Magic `MSYN` |
-| 4 | 1 | Version |
-| 5 | 1 | MIME length (n) |
-| 6 | n | MIME type |
-| 6+n | 4 | Payload length (LE) |
-| 10+n | 4 | CRC-32 of payload (LE) |
-| 14+n | – | Payload |
+[![Telegram](https://img.shields.io/badge/Telegram-Contact-blue?style=flat-square&logo=telegram)](http://t.me/monstr_m1nd)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-purple?style=flat-square&logo=instagram)](https://www.instagram.com/httpx.mrmonsif/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/monsifhmouri/)
 
-The container is padded to an even length and stored as the `data` chunk of a mono, 44.1 kHz, 16-bit WAV.
+</div>
 
-## Limits
+<br>
 
-- Lossless only. MP3, AAC or any re-encoding invalidates the file.
-- Images up to 25 MB. Any image type is accepted (JPEG, PNG, GIF, WebP, BMP, ICO, TIFF, AVIF, HEIC, JXL, SVG). Formats a browser cannot preview are still converted and recovered byte for byte.
-- Works from a static host or by opening `index.html` directly.
+## How it works
 
-## Deploy
+| Mode | Result |
+|---|---|
+| Image to audio | Packs the image into a checksummed WAV file |
+| Audio to image | Verifies the WAV and restores the original image, byte for byte |
 
-1. Push this folder to a repository.
-2. Settings → Pages → Deploy from branch → `main` / root.
+Share the WAV with anyone. They open the site, drop the file, and see the image.
 
-## Layout
+## Notes
 
-```
-index.html
-css/main.css
-js/app.js        interface
-js/sniff.js      image type detection
-js/container.js  pack / unpack
-js/wav.js        WAV read / write
-js/crc32.js      checksum
-assets/icon.svg
-```
+- Supports JPEG, PNG, GIF, WebP, BMP, ICO, TIFF, AVIF, HEIC, JXL and SVG, up to 25 MB.
+- Send the audio as a WAV file. MP3, AAC or any re-encoding corrupts the data, and the site will say so.
+- Works on desktop and mobile.
 
-## License
+<br>
 
-MIT © MONSTR MIND LABS
+<div align="center">
+
+MIT License · MONSTR MIND LABS
+
+</div>
